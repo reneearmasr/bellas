@@ -123,6 +123,21 @@ footer{border-top:1px solid var(--line);padding:36px 0 96px;font-size:.9rem;colo
 .modal{position:fixed;z-index:90;inset:50% auto auto 50%;transform:translate(-50%,-50%) scale(.96);width:min(820px,calc(100% - 28px));max-height:calc(100% - 40px);overflow:auto;background:#fff;border-radius:24px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;display:grid;grid-template-columns:1fr 1fr}
 .modal.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
 .modal .m-img{background:var(--sand);aspect-ratio:1/1}.modal .m-img img{width:100%;height:100%;object-fit:cover}
+/* carrusel de fotos (ficha del producto) */
+.modal .m-img{position:relative}
+.car{position:relative;width:100%;aspect-ratio:1/1;background:var(--sand)}
+.car-track{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.car-track::-webkit-scrollbar{display:none}
+.car-track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center;scroll-snap-stop:always}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#ffffffe6;color:var(--plum);display:grid;place-items:center;padding:0;box-shadow:0 6px 18px #3b1f2b26;transition:background .2s,transform .2s}
+.car-btn:hover{background:#fff;transform:translateY(-50%) scale(1.06)}
+.car-btn svg{width:20px;height:20px}
+.car-btn.prev{left:10px}.car-btn.next{right:10px}
+.car-dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px}
+.car-dots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:#ffffffb3;box-shadow:0 0 0 1px #3b1f2b33;transition:width .2s,background .2s}
+.car-dots button[aria-current="true"]{background:var(--rose);width:22px;border-radius:99px}
+.car-count{position:absolute;top:12px;left:12px;background:#2a1720b3;color:#fff;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.nfotos{position:absolute;right:10px;bottom:10px;background:#2a1720b3;color:#fff;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px}
 .m-body{padding:28px;display:flex;flex-direction:column;gap:12px;position:relative}
 .m-body .x{position:absolute;top:12px;right:12px}
 .m-body h3{font-size:1.5rem;margin:0;padding-right:30px}
@@ -303,17 +318,17 @@ const TIENDA = {
 // ============================================================
 const PRODUCTOS = [
   // ---- Sets de regalo ----
-  { id: "b01", nombre: "Set de regalo Ballet Rosa – 9 piezas", categoria: "sets", precio: 120.00, etiqueta: "Navidad", imagen: "img/b01.jpg", descripcion: "Caja de regalo completa con:\n• Paleta de 10 sombras de ojos\n• Polvo compacto efecto soft-focus\n• Paleta de contorno de 3 tonos\n• Rubor\n• 4 barros labiales mate\n• Collar plateado con lazo\n• Bolsa de regalo y tarjeta de saludo", stock: true },
+  { id: "b01", nombre: "Set de regalo Ballet Rosa – 9 piezas", categoria: "sets", precio: 120.00, etiqueta: "Navidad", imagen: "img/b01.jpg", imagenes: ["img/b01.jpg", "img/b01_2.jpg", "img/b01_3.jpg"], descripcion: "Caja de regalo completa con:\n• Paleta de 10 sombras de ojos\n• Polvo compacto efecto soft-focus\n• Paleta de contorno de 3 tonos\n• Rubor\n• 4 barros labiales mate\n• Collar plateado con lazo\n• Bolsa de regalo y tarjeta de saludo", stock: true },
   { id: "b25", nombre: "Set Ballet Rosa – 5 piezas", categoria: "sets", precio: 75.00, imagen: "img/b25.jpg", descripcion: "Brillo labial, polvo, rubor y sombras para un maquillaje de rostro completo. Presentación lista para regalar.", stock: true },
   { id: "b37", nombre: "Set Cisne Ballet – 3 piezas", categoria: "sets", precio: 35.00, etiqueta: "Navidad", imagen: "img/b37.jpg", descripcion: "Paleta de 6 sombras en plateado y negro ahumado, rubor en relieve y set de brochas. A prueba de agua.", stock: true },
   { id: "b26", nombre: "Set Teddy Bear premium en caja de regalo", categoria: "sets", precio: 80.00, etiqueta: "Navidad", imagen: "img/b26.jpg", descripcion: "Paleta de sombras Swan Ballet, corrector en crema, iluminador, rubor, 13 brochas profesionales y bálsamo labial, en caja decorativa.", stock: true },
   { id: "b10", nombre: "Set Familia de Ositos – 7 piezas", categoria: "sets", precio: 75.00, imagen: "img/b10.jpg", descripcion: "Incluye polvo, rubor de tres colores, paleta de sombras, collar de osito y 3 labiales. Perfecto para regalar.", stock: true },
-  { id: "b21", nombre: "Set navideño K'APEINE rostro completo", categoria: "sets", precio: 70.00, etiqueta: "Navidad", imagen: "img/b21.jpg", descripcion: "Paleta de 8 sombras, paleta facial todo en uno, polvo compacto y kit de 13 brochas.", stock: true },
-  { id: "b22", nombre: "Set Ángel de Navidad K'APEINE", categoria: "sets", precio: 65.00, etiqueta: "Navidad", imagen: "img/b22.jpg", descripcion: "Paleta de 9 sombras, rubor, barro labial, borla para dedo y brocha de doble punta, en caja de regalo.", stock: true },
-  { id: "b33", nombre: "Set de maquillaje Ángel – caja de regalo", categoria: "sets", precio: 84.00, imagen: "img/b33.jpg", descripcion: "Paleta de sombras, rubor, paleta de corrector y brocha de maquillaje.", stock: true },
-  { id: "b23", nombre: "Set Oso de Peluche navideño – 9 piezas", categoria: "sets", precio: 65.00, etiqueta: "Navidad", imagen: "img/b23.jpg", descripcion: "Kit todo en uno con paletas de sombras, maquillaje de labios, maquillaje facial y herramientas de belleza.", stock: true },
+  { id: "b21", nombre: "Set navideño K'APEINE rostro completo", categoria: "sets", precio: 70.00, etiqueta: "Navidad", imagen: "img/b21_1.jpg", imagenes: ["img/b21_1.jpg", "img/b21_2.jpg"], descripcion: "Paleta de 8 sombras, paleta facial todo en uno, polvo compacto y kit de 13 brochas.", stock: true },
+  { id: "b22", nombre: "Set Ángel de Navidad K'APEINE", categoria: "sets", precio: 65.00, etiqueta: "Navidad", imagen: "img/b22_1.jpg", imagenes: ["img/b22_1.jpg", "img/b22_2.jpg"], descripcion: "Paleta de 9 sombras, rubor, barro labial, borla para dedo y brocha de doble punta, en caja de regalo.", stock: true },
+  { id: "b33", nombre: "Set de maquillaje Ángel – caja de regalo", categoria: "sets", precio: 84.00, imagen: "img/b33.jpg", imagenes: ["img/b33.jpg", "img/b33_2.jpg", "img/b33_3.jpg"], descripcion: "Paleta de sombras, rubor, paleta de corrector y brocha de maquillaje.", stock: true },
+  { id: "b23", nombre: "Set Oso de Peluche navideño – 9 piezas", categoria: "sets", precio: 65.00, etiqueta: "Navidad", imagen: "img/b23_1.jpg", imagenes: ["img/b23_1.jpg", "img/b23_2.jpg"], descripcion: "Kit todo en uno con paletas de sombras, maquillaje de labios, maquillaje facial y herramientas de belleza.", stock: true },
   { id: "b24", nombre: "Set Osito adorable – 7 piezas", categoria: "sets", precio: 65.00, etiqueta: "Navidad", imagen: "img/b24.jpg", descripcion: "Paleta de sombras, rubor, barro labial, delineador de ojos, lápiz de cejas, labial y brocha de doble punta.", stock: true },
-  { id: "b38", nombre: "Set navideño Lindo Osito", categoria: "sets", precio: 79.00, etiqueta: "Navidad", imagen: "img/b38.jpg", descripcion: "Paleta de sombras y rubor, brocha de doble punta y borla de maquillaje, en caja rosa festiva.", stock: true },
+  { id: "b38", nombre: "Set navideño Lindo Osito", categoria: "sets", precio: 79.00, etiqueta: "Navidad", imagen: "img/b38.jpg", imagenes: ["img/b38.jpg", "img/b38_2.jpg", "img/b38_3.jpg"], descripcion: "Paleta de sombras y rubor, brocha de doble punta y borla de maquillaje, en caja rosa festiva.", stock: true },
   { id: "b31", nombre: "Set navideño Oso Kawaii", categoria: "sets", precio: 50.00, etiqueta: "Navidad", imagen: "img/b31.jpg", descripcion: "Caja de belleza con paleta de sombras, brochas y borla de maquillaje.", stock: true },
   { id: "b20", nombre: "Set Oso navideño – sombras, brillo y delineador", categoria: "sets", precio: 45.00, etiqueta: "Navidad", imagen: "img/b20.jpg", descripcion: "Paleta de 9 sombras, brillo labial y delineador de labios en caja de regalo festiva.", stock: true },
   { id: "b09", nombre: "Kit navideño de sombras – 15 colores, 4 piezas", categoria: "sets", precio: 35.00, etiqueta: "Navidad", imagen: "img/b09.jpg", descripcion: "Paleta de 15 sombras mate y brillantes con brochas. Portátil, ideal para fiestas y para el día a día.", stock: true },
@@ -335,14 +350,14 @@ const PRODUCTOS = [
   { id: "b16", nombre: "Set de brillos labiales Osito Feliz – 6 piezas", categoria: "cosmeticos", precio: 30.00, imagen: "img/b16.jpg", descripcion: "Brillos y barros labiales de acabado aterciopelado en tonos suaves.", stock: true },
   // ---- Rostro y fragancia ----
   { id: "b13", nombre: "Polvo suelto NICEKEY", categoria: "cosmeticos", precio: 30.00, imagen: "img/b13.jpg", descripcion: "Acabado mate, textura ligera con efecto soft-focus y sutil brillo. Sirve para fijar o iluminar. Envase de gran capacidad.", stock: true },
-  { id: "b03", nombre: "Polvo iluminador en spray con borla", categoria: "cosmeticos", precio: 15.00, imagen: "img/b03.jpg", descripcion: "Polvo brillante para rostro, ojos, mejillas, clavícula y hombros. Se aplica con borla de aire.", stock: true },
+  { id: "b03", nombre: "Polvo iluminador en spray con borla", categoria: "cosmeticos", precio: 15.00, imagen: "img/b03_1.jpg", imagenes: ["img/b03_1.jpg", "img/b03_2.jpg"], descripcion: "Polvo brillante para rostro, ojos, mejillas, clavícula y hombros. Se aplica con borla de aire.", stock: true },
   { id: "b17", nombre: "Aceite de perfume de rosa – 5 ml", categoria: "cosmeticos", precio: 20.00, imagen: "img/b17.jpg", descripcion: "Fragancia de rosa con base de incienso, estilo árabe. Sin alcohol y de larga duración.", stock: true },
   // ---- Accesorios ----
   { id: "b11", nombre: "Brocha iluminadora con pedrería", categoria: "accesorios", precio: 20.00, imagen: "img/b11.jpg", descripcion: "Brocha para polvo, contorno e iluminador, con mango decorado con pedrería brillante.", stock: true },
   { id: "b12", nombre: "Brocha de maquillaje de lujo", categoria: "accesorios", precio: 20.00, imagen: "img/b12.jpg", descripcion: "Cerdas de nailon suaves para base, polvo suelto e iluminador. Mango brillante con pedrería.", stock: true },
   { id: "b06", nombre: "Set espejo y peine de tocador – pavo real", categoria: "accesorios", precio: 25.00, imagen: "img/b06.jpg", descripcion: "Espejo de metal portátil con relieve de pavo real y cuentas incrustadas, con peine a juego. Color plateado.", stock: true },
-  { id: "b35", nombre: "Mini espejo de mano plateado", categoria: "accesorios", precio: 15.00, imagen: "img/b35.jpg", descripcion: "Espejo compacto con diseño en relieve. Cabe en tu cartera para retoques en cualquier momento.", stock: true },
-  { id: "b36", nombre: "Espejos de mano vintage – pack x16", categoria: "accesorios", precio: 80.00, imagen: "img/b36.jpg", descripcion: "16 espejos ovalados con relieve floral plateado. Ideales como recuerdo de boda o regalo.", stock: true },
+  { id: "b35", nombre: "Mini espejo de mano plateado", categoria: "accesorios", precio: 15.00, imagen: "img/b35_1.jpg", imagenes: ["img/b35_1.jpg", "img/b35_2.jpg"], descripcion: "Espejo compacto con diseño en relieve. Cabe en tu cartera para retoques en cualquier momento.", stock: true },
+  { id: "b36", nombre: "Espejos de mano vintage – pack x16", categoria: "accesorios", precio: 80.00, imagen: "img/b36_1.jpg", imagenes: ["img/b36_1.jpg", "img/b36_2.jpg"], descripcion: "16 espejos ovalados con relieve floral plateado. Ideales como recuerdo de boda o regalo.", stock: true },
   { id: "b27", nombre: "Neceser de felpa estampado leopardo", categoria: "accesorios", precio: 15.00, imagen: "img/b27.jpg", descripcion: "Bolsa de cosméticos suave, portátil y de gran capacidad.", stock: true },
   { id: "b14", nombre: "Pinzas de garra para cabello – pack x4", categoria: "accesorios", precio: 20.00, imagen: "img/b14.jpg", descripcion: "4 pinzas tipo tiburón, elegantes y firmes para sujetar el cabello.", stock: true }
 ];
@@ -355,6 +370,7 @@ const money=n=>"S/ "+n.toFixed(2);
 const hasPrice=p=>typeof p.precio==="number"&&p.precio>0;
 const priceHtml=p=>hasPrice(p)?`<strong>${money(p.precio)}</strong>${p.antes?`<s>${money(p.antes)}</s>`:""}`:`<strong class="tbc">Precio por confirmar</strong>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fotos=p=>p.imagenes&&p.imagenes.length>1?p.imagenes:(p.imagen?[p.imagen]:[]);
 const pic=(p)=>p.imagen?`<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" loading="lazy">`:`<div class="ph ${p.categoria}"><svg><use href="#${ICON[p.categoria]||"i-spark"}"/></svg></div>`;
 const waUrl=t=>`https://wa.me/${TIENDA.whatsapp}?text=${encodeURIComponent(t)}`;
 
@@ -380,7 +396,7 @@ function render(){
   $("#grid").innerHTML=list.map(p=>`
     <article class="card">
       <button class="card-img" data-view="${p.id}" aria-label="Ver ${esc(p.nombre)}">${pic(p)}
-        ${p.stock===false?'<span class="tag out">Agotado</span>':p.etiqueta?`<span class="tag">${esc(p.etiqueta)}</span>`:""}</button>
+        ${p.stock===false?'<span class="tag out">Agotado</span>':p.etiqueta?`<span class="tag">${esc(p.etiqueta)}</span>`:""}${fotos(p).length>1?`<span class="nfotos">${fotos(p).length} fotos</span>`:""}</button>
       <div class="card-body">
         <div class="card-meta"><span class="card-cat">${CATS[p.categoria]||""}</span><span class="code" title="Código del producto">${esc(p.id)}</span></div>
         <h3>${esc(p.nombre)}</h3>
@@ -439,9 +455,37 @@ $("#open-cart").onclick=()=>openPanel($("#drawer"));
 $("#overlay").onclick=closeAll;
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeAll);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll();});
+// carrusel de fotos: varias imágenes por producto (campo "imagenes"); con una sola foto se ve como antes
+const CHEV={prev:'<path d="M15 5l-7 7 7 7"/>',next:'<path d="M9 5l7 7-7 7"/>'};
+function carousel(p){
+  const f=fotos(p);if(f.length<2)return pic(p);
+  const btn=(d,n)=>`<button class="car-btn ${d}" data-car="${n}" aria-label="Foto ${n<0?"anterior":"siguiente"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${CHEV[d]}</svg></button>`;
+  return `<div class="car" role="group" aria-roledescription="carrusel" aria-label="Fotos de ${esc(p.nombre)}">
+    <div class="car-track" id="car-track" tabindex="0">${f.map((s,i)=>`<img src="${esc(s)}" alt="${esc(p.nombre)} – foto ${i+1} de ${f.length}"${i?' loading="lazy"':''}>`).join("")}</div>
+    ${btn("prev",-1)}${btn("next",1)}
+    <span class="car-count" id="car-count" aria-live="polite">1 / ${f.length}</span>
+    <div class="car-dots">${f.map((_,i)=>`<button data-dot="${i}" aria-label="Ir a la foto ${i+1}" aria-current="${i===0}"></button>`).join("")}</div></div>`;
+}
+const calm=matchMedia("(prefers-reduced-motion: reduce)");
+function carGo(i){const t=$("#car-track");if(!t)return;const n=t.children.length;i=Math.max(0,Math.min(n-1,i));
+  t.scrollTo({left:i*t.clientWidth,behavior:calm.matches?"auto":"smooth"});}
+function carIdx(){const t=$("#car-track");return t?Math.round(t.scrollLeft/(t.clientWidth||1)):0;}
+function initCarousel(){
+  const t=$("#car-track");if(!t)return;let raf;
+  t.addEventListener("scroll",()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{
+    const i=carIdx();$("#car-count").textContent=`${i+1} / ${t.children.length}`;
+    document.querySelectorAll(".car-dots button").forEach((b,k)=>b.setAttribute("aria-current",k===i));});});
+}
+$("#m-img").addEventListener("click",e=>{const b=e.target.closest("[data-car],[data-dot]");if(!b)return;
+  b.dataset.dot!==undefined?carGo(+b.dataset.dot):carGo(carIdx()+ +b.dataset.car);});
+document.addEventListener("keydown",e=>{
+  if(!$("#modal").classList.contains("on")||!$("#car-track"))return;
+  if(e.key==="ArrowRight"){e.preventDefault();carGo(carIdx()+1);}
+  if(e.key==="ArrowLeft"){e.preventDefault();carGo(carIdx()-1);}
+});
 function view(id){
   const p=PRODUCTOS.find(x=>x.id===id);current=p;size=null;
-  $("#m-img").innerHTML=pic(p);$("#m-cat").textContent=(CATS[p.categoria]||"")+" · Código "+p.id;
+  $("#m-img").innerHTML=carousel(p);initCarousel();$("#m-cat").textContent=(CATS[p.categoria]||"")+" · Código "+p.id;
   $("#m-title").textContent=p.nombre;$("#m-desc").textContent=p.descripcion||"";
   $("#m-price").innerHTML=priceHtml(p);
   $("#m-sizes").innerHTML=p.opciones?`<span class="card-cat">${esc(p.opcionNombre||"Talla")}</span><div class="sizes">${p.opciones.map(t=>`<button aria-pressed="false" data-size="${esc(t)}">${esc(t)}</button>`).join("")}</div>`:"";
