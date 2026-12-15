@@ -70,6 +70,8 @@ nav.main{display:flex;gap:26px;font-weight:600;font-size:.92rem}nav.main a:hover
 .tag.out{background:#6b5a62}
 .card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card-cat{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.card-meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.code{font-size:.72rem;font-weight:700;color:var(--plum);background:var(--sand);border-radius:6px;padding:2px 7px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .card h3{font:600 1rem Manrope,sans-serif;letter-spacing:0;margin:0}
 .price{display:flex;align-items:baseline;gap:8px;margin-top:auto}
 .price strong{font-size:1.15rem}.price .tbc{font-size:.9rem;color:var(--rose)}
@@ -225,9 +227,8 @@ footer{border-top:1px solid var(--line);padding:36px 0 96px;font-size:.9rem;colo
       <div class="faq">
         <details><summary>¿Cuánto demora el envío?</summary><p id="faq-envio"></p></details>
         <details><summary>¿Cómo pago?</summary><p id="faq-pago"></p></details>
-        <details><summary>¿Los productos son originales?</summary><p>Te describimos cada producto tal como es: material, medidas y contenido. Si tienes dudas, escríbenos y te enviamos fotos reales.</p></details>
-        <details><summary>¿Puedo cambiar un producto?</summary><p>Sí, si llega dañado o no corresponde a lo pedido. Escríbenos dentro de las 48 horas de recibido. En cosméticos abiertos no aplican cambios por higiene.</p></details>
-        <details><summary>¿Cómo elijo mi talla?</summary><p>En cada prenda indicamos las tallas disponibles. Si dudas, pídenos la tabla de medidas por WhatsApp.</p></details>
+        <details><summary>¿Los productos son originales?</summary><p>Te describimos cada producto tal como es: material, medidas y contenido. Si tienes dudas sobre algún producto, escríbenos por WhatsApp.</p></details>
+        <details id="faq-talla" hidden><summary>¿Cómo elijo mi talla?</summary><p>En cada prenda indicamos las tallas disponibles. Si dudas, pídenos la tabla de medidas por WhatsApp.</p></details>
       </div>
     </div>
   </section>
@@ -285,7 +286,7 @@ const TIENDA = {
   whatsapp: "51954822173",             // tu número con código de país, sin + ni espacios
   ciudad: "Lima",
   envio: "Delivery en Lima de 24 a 72 h · Envíos a provincias por agencia",
-  pagos: ["Yape", "Plin", "Transferencia", "Contraentrega (Lima)"],
+  pagos: ["Yape", "Plin", "Transferencia"],
   instagram: "",                        // ej. "https://instagram.com/tumarca"
   tiktok: ""
 };
@@ -302,48 +303,48 @@ const TIENDA = {
 // ============================================================
 const PRODUCTOS = [
   // ---- Sets de regalo ----
-  { id: "b01", nombre: "Set de regalo Ballet Rosa – 9 piezas", categoria: "sets", precio: null, etiqueta: "Navidad", imagen: "img/b01.jpg", descripcion: "Caja de regalo completa con:\n• Paleta de 10 sombras de ojos\n• Polvo compacto efecto soft-focus\n• Paleta de contorno de 3 tonos\n• Rubor\n• 4 barros labiales mate\n• Collar plateado con lazo\n• Bolsa de regalo y tarjeta de saludo", stock: true },
-  { id: "b25", nombre: "Set Ballet Rosa – 5 piezas", categoria: "sets", precio: null, imagen: "img/b25.jpg", descripcion: "Brillo labial, polvo, rubor y sombras para un maquillaje de rostro completo. Presentación lista para regalar.", stock: true },
-  { id: "b37", nombre: "Set Cisne Ballet – 3 piezas", categoria: "sets", precio: null, etiqueta: "Navidad", imagen: "img/b37.jpg", descripcion: "Paleta de 6 sombras en plateado y negro ahumado, rubor en relieve y set de brochas. A prueba de agua.", stock: true },
-  { id: "b26", nombre: "Set Teddy Bear premium en caja de regalo", categoria: "sets", precio: null, etiqueta: "Navidad", imagen: "img/b26.jpg", descripcion: "Paleta de sombras Swan Ballet, corrector en crema, iluminador, rubor, 13 brochas profesionales y bálsamo labial, en caja decorativa.", stock: true },
-  { id: "b10", nombre: "Set Familia de Ositos – 7 piezas", categoria: "sets", precio: null, imagen: "img/b10.jpg", descripcion: "Incluye polvo, rubor de tres colores, paleta de sombras, collar de osito y 3 labiales. Perfecto para regalar.", stock: true },
-  { id: "b21", nombre: "Set navideño K'APEINE rostro completo", categoria: "sets", precio: null, etiqueta: "Navidad", imagen: "img/b21.jpg", descripcion: "Paleta de 8 sombras, paleta facial todo en uno, polvo compacto y kit de 13 brochas.", stock: true },
-  { id: "b22", nombre: "Set Ángel de Navidad K'APEINE", categoria: "sets", precio: null, etiqueta: "Navidad", imagen: "img/b22.jpg", descripcion: "Paleta de 9 sombras, rubor, barro labial, borla para dedo y brocha de doble punta, en caja de regalo.", stock: true },
-  { id: "b33", nombre: "Set de maquillaje Ángel – caja de regalo", categoria: "sets", precio: null, imagen: "img/b33.jpg", descripcion: "Paleta de sombras, rubor, paleta de corrector y brocha de maquillaje.", stock: true },
-  { id: "b23", nombre: "Set Oso de Peluche navideño – 9 piezas", categoria: "sets", precio: null, etiqueta: "Navidad", imagen: "img/b23.jpg", descripcion: "Kit todo en uno con paletas de sombras, maquillaje de labios, maquillaje facial y herramientas de belleza.", stock: true },
-  { id: "b24", nombre: "Set Osito adorable – 7 piezas", categoria: "sets", precio: null, etiqueta: "Navidad", imagen: "img/b24.jpg", descripcion: "Paleta de sombras, rubor, barro labial, delineador de ojos, lápiz de cejas, labial y brocha de doble punta.", stock: true },
-  { id: "b38", nombre: "Set navideño Lindo Osito", categoria: "sets", precio: null, etiqueta: "Navidad", imagen: "img/b38.jpg", descripcion: "Paleta de sombras y rubor, brocha de doble punta y borla de maquillaje, en caja rosa festiva.", stock: true },
-  { id: "b31", nombre: "Set navideño Oso Kawaii", categoria: "sets", precio: null, etiqueta: "Navidad", imagen: "img/b31.jpg", descripcion: "Caja de belleza con paleta de sombras, brochas y borla de maquillaje.", stock: true },
-  { id: "b20", nombre: "Set Oso navideño – sombras, brillo y delineador", categoria: "sets", precio: null, etiqueta: "Navidad", imagen: "img/b20.jpg", descripcion: "Paleta de 9 sombras, brillo labial y delineador de labios en caja de regalo festiva.", stock: true },
-  { id: "b09", nombre: "Kit navideño de sombras – 15 colores, 4 piezas", categoria: "sets", precio: null, etiqueta: "Navidad", imagen: "img/b09.jpg", descripcion: "Paleta de 15 sombras mate y brillantes con brochas. Portátil, ideal para fiestas y para el día a día.", stock: true },
+  { id: "b01", nombre: "Set de regalo Ballet Rosa – 9 piezas", categoria: "sets", precio: 120.00, etiqueta: "Navidad", imagen: "img/b01.jpg", descripcion: "Caja de regalo completa con:\n• Paleta de 10 sombras de ojos\n• Polvo compacto efecto soft-focus\n• Paleta de contorno de 3 tonos\n• Rubor\n• 4 barros labiales mate\n• Collar plateado con lazo\n• Bolsa de regalo y tarjeta de saludo", stock: true },
+  { id: "b25", nombre: "Set Ballet Rosa – 5 piezas", categoria: "sets", precio: 75.00, imagen: "img/b25.jpg", descripcion: "Brillo labial, polvo, rubor y sombras para un maquillaje de rostro completo. Presentación lista para regalar.", stock: true },
+  { id: "b37", nombre: "Set Cisne Ballet – 3 piezas", categoria: "sets", precio: 35.00, etiqueta: "Navidad", imagen: "img/b37.jpg", descripcion: "Paleta de 6 sombras en plateado y negro ahumado, rubor en relieve y set de brochas. A prueba de agua.", stock: true },
+  { id: "b26", nombre: "Set Teddy Bear premium en caja de regalo", categoria: "sets", precio: 80.00, etiqueta: "Navidad", imagen: "img/b26.jpg", descripcion: "Paleta de sombras Swan Ballet, corrector en crema, iluminador, rubor, 13 brochas profesionales y bálsamo labial, en caja decorativa.", stock: true },
+  { id: "b10", nombre: "Set Familia de Ositos – 7 piezas", categoria: "sets", precio: 75.00, imagen: "img/b10.jpg", descripcion: "Incluye polvo, rubor de tres colores, paleta de sombras, collar de osito y 3 labiales. Perfecto para regalar.", stock: true },
+  { id: "b21", nombre: "Set navideño K'APEINE rostro completo", categoria: "sets", precio: 70.00, etiqueta: "Navidad", imagen: "img/b21.jpg", descripcion: "Paleta de 8 sombras, paleta facial todo en uno, polvo compacto y kit de 13 brochas.", stock: true },
+  { id: "b22", nombre: "Set Ángel de Navidad K'APEINE", categoria: "sets", precio: 65.00, etiqueta: "Navidad", imagen: "img/b22.jpg", descripcion: "Paleta de 9 sombras, rubor, barro labial, borla para dedo y brocha de doble punta, en caja de regalo.", stock: true },
+  { id: "b33", nombre: "Set de maquillaje Ángel – caja de regalo", categoria: "sets", precio: 84.00, imagen: "img/b33.jpg", descripcion: "Paleta de sombras, rubor, paleta de corrector y brocha de maquillaje.", stock: true },
+  { id: "b23", nombre: "Set Oso de Peluche navideño – 9 piezas", categoria: "sets", precio: 65.00, etiqueta: "Navidad", imagen: "img/b23.jpg", descripcion: "Kit todo en uno con paletas de sombras, maquillaje de labios, maquillaje facial y herramientas de belleza.", stock: true },
+  { id: "b24", nombre: "Set Osito adorable – 7 piezas", categoria: "sets", precio: 65.00, etiqueta: "Navidad", imagen: "img/b24.jpg", descripcion: "Paleta de sombras, rubor, barro labial, delineador de ojos, lápiz de cejas, labial y brocha de doble punta.", stock: true },
+  { id: "b38", nombre: "Set navideño Lindo Osito", categoria: "sets", precio: 79.00, etiqueta: "Navidad", imagen: "img/b38.jpg", descripcion: "Paleta de sombras y rubor, brocha de doble punta y borla de maquillaje, en caja rosa festiva.", stock: true },
+  { id: "b31", nombre: "Set navideño Oso Kawaii", categoria: "sets", precio: 50.00, etiqueta: "Navidad", imagen: "img/b31.jpg", descripcion: "Caja de belleza con paleta de sombras, brochas y borla de maquillaje.", stock: true },
+  { id: "b20", nombre: "Set Oso navideño – sombras, brillo y delineador", categoria: "sets", precio: 45.00, etiqueta: "Navidad", imagen: "img/b20.jpg", descripcion: "Paleta de 9 sombras, brillo labial y delineador de labios en caja de regalo festiva.", stock: true },
+  { id: "b09", nombre: "Kit navideño de sombras – 15 colores, 4 piezas", categoria: "sets", precio: 35.00, etiqueta: "Navidad", imagen: "img/b09.jpg", descripcion: "Paleta de 15 sombras mate y brillantes con brochas. Portátil, ideal para fiestas y para el día a día.", stock: true },
   // ---- Ojos ----
-  { id: "b07", nombre: "Paleta Barroca dorada – 8 colores", categoria: "cosmeticos", precio: null, imagen: "img/b07.jpg", descripcion: "Marrones nude mate y con brillo, en estuche dorado estilo barroco vintage. Incluye brocha con perla. Resistente al agua.", stock: true },
-  { id: "b30", nombre: "Paleta Rococó Luz de Luna – 8 colores", categoria: "cosmeticos", precio: null, imagen: "img/b30.jpg", descripcion: "Brillos satinados y perlados muy pigmentados, en estuche dorado ornamentado.", stock: true },
-  { id: "b05", nombre: "Paleta nude intenso – 8 colores", categoria: "cosmeticos", precio: null, imagen: "img/b05.jpg", descripcion: "Tonos nude mate y brillo dorado rosa, aptos para todo tono de piel. Estuche vintage con relieve. Ideal para ahumados.", stock: true },
-  { id: "b08", nombre: "Paleta neutra con espejo – 9 colores", categoria: "cosmeticos", precio: null, imagen: "img/b08.jpg", descripcion: "Nudes y marrones en mate y brillo, con espejo. Resistente al agua y de larga duración.", stock: true },
-  { id: "b32", nombre: "Paleta tonos tierra – 9 colores", categoria: "cosmeticos", precio: null, imagen: "img/b32.jpg", descripcion: "Nudes cálidos mate y brillos champán. Fácil de difuminar, ideal para looks ahumados bronce.", stock: true },
-  { id: "b29", nombre: "Paleta Mariposa y Ángel – 6 colores", categoria: "cosmeticos", precio: null, imagen: "img/b29.jpg", descripcion: "Mate, brillo y purpurina muy pigmentados. Estuche vintage oro rosa en relieve, con brocha.", stock: true },
-  { id: "b28", nombre: "Paleta metálica Peach Crush – 4 colores", categoria: "cosmeticos", precio: null, imagen: "img/b28.jpg", descripcion: "Sombras metálicas en tonos durazno y marrón, con brocha y espejo. Resistente al agua.", stock: true },
-  { id: "b19", nombre: "Paleta K'APEINE rosada – 6 colores", categoria: "cosmeticos", precio: null, imagen: "img/b19.jpg", descripcion: "Tonos rosados en mate y brillo fino de larga duración. Compacta y fácil de difuminar.", stock: true },
-  { id: "b34", nombre: "Paleta K'APEINE rosa y marrón – 6 colores", categoria: "cosmeticos", precio: null, imagen: "img/b34.jpg", descripcion: "4 tonos mate y 2 perlados: rosa marrón, rosa claro y rojo plateado. Textura suave y fácil de difuminar.", stock: true },
-  { id: "b15", nombre: "Lápices de sombra iluminadores – pack x6", categoria: "cosmeticos", precio: null, imagen: "img/b15.jpg", descripcion: "6 barras de sombra brillante de doble punta, fáciles de aplicar.", stock: true },
+  { id: "b07", nombre: "Paleta Barroca dorada – 8 colores", categoria: "cosmeticos", precio: 27.70, imagen: "img/b07.jpg", descripcion: "Marrones nude mate y con brillo, en estuche dorado estilo barroco vintage. Incluye brocha con perla. Resistente al agua.", stock: true },
+  { id: "b30", nombre: "Paleta Rococó Luz de Luna – 8 colores", categoria: "cosmeticos", precio: 25.00, imagen: "img/b30.jpg", descripcion: "Brillos satinados y perlados muy pigmentados, en estuche dorado ornamentado.", stock: true },
+  { id: "b05", nombre: "Paleta nude intenso – 8 colores", categoria: "cosmeticos", precio: 30.00, imagen: "img/b05.jpg", descripcion: "Tonos nude mate y brillo dorado rosa, aptos para todo tono de piel. Estuche vintage con relieve. Ideal para ahumados.", stock: true },
+  { id: "b08", nombre: "Paleta neutra con espejo – 9 colores", categoria: "cosmeticos", precio: 25.30, imagen: "img/b08.jpg", descripcion: "Nudes y marrones en mate y brillo, con espejo. Resistente al agua y de larga duración.", stock: true },
+  { id: "b32", nombre: "Paleta tonos tierra – 9 colores", categoria: "cosmeticos", precio: 30.00, imagen: "img/b32.jpg", descripcion: "Nudes cálidos mate y brillos champán. Fácil de difuminar, ideal para looks ahumados bronce.", stock: true },
+  { id: "b29", nombre: "Paleta Mariposa y Ángel – 6 colores", categoria: "cosmeticos", precio: 25.00, imagen: "img/b29.jpg", descripcion: "Mate, brillo y purpurina muy pigmentados. Estuche vintage oro rosa en relieve, con brocha.", stock: true },
+  { id: "b28", nombre: "Paleta metálica Peach Crush – 4 colores", categoria: "cosmeticos", precio: 25.00, imagen: "img/b28.jpg", descripcion: "Sombras metálicas en tonos durazno y marrón, con brocha y espejo. Resistente al agua.", stock: true },
+  { id: "b19", nombre: "Paleta K'APEINE rosada – 6 colores", categoria: "cosmeticos", precio: 25.00, imagen: "img/b19.jpg", descripcion: "Tonos rosados en mate y brillo fino de larga duración. Compacta y fácil de difuminar.", stock: true },
+  { id: "b34", nombre: "Paleta K'APEINE rosa y marrón – 6 colores", categoria: "cosmeticos", precio: 25.00, imagen: "img/b34.jpg", descripcion: "4 tonos mate y 2 perlados: rosa marrón, rosa claro y rojo plateado. Textura suave y fácil de difuminar.", stock: true },
+  { id: "b15", nombre: "Lápices de sombra iluminadores – pack x6", categoria: "cosmeticos", precio: 20.00, imagen: "img/b15.jpg", descripcion: "6 barras de sombra brillante de doble punta, fáciles de aplicar.", stock: true },
   // ---- Labios ----
-  { id: "b04", nombre: "Labial Cristal de Hielo", categoria: "cosmeticos", precio: null, imagen: "img/b04.jpg", descripcion: "Labial ligero, suave y de larga duración, en empaque individual.", opciones: ["02", "05"], opcionNombre: "Tono", stock: true },
-  { id: "b02", nombre: "Barro labial mate diseño pastel", categoria: "cosmeticos", precio: null, imagen: "img/b02.jpg", descripcion: "Textura cremosa y ligera, acabado mate aterciopelado que se difumina fácil. Larga duración.", stock: true },
-  { id: "b18", nombre: "Labial cremoso Osito con corona", categoria: "cosmeticos", precio: null, imagen: "img/b18.jpg", descripcion: "Labial líquido de terciopelo con acabado jugoso, alta cobertura y fácil de difuminar.", stock: true },
-  { id: "b16", nombre: "Set de brillos labiales Osito Feliz – 6 piezas", categoria: "cosmeticos", precio: null, imagen: "img/b16.jpg", descripcion: "Brillos y barros labiales de acabado aterciopelado en tonos suaves.", stock: true },
+  { id: "b04", nombre: "Labial Cristal de Hielo", categoria: "cosmeticos", precio: 15.00, imagen: "img/b04.jpg", descripcion: "Labial ligero, suave y de larga duración, en empaque individual.", opciones: ["02", "05"], opcionNombre: "Tono", stock: true },
+  { id: "b02", nombre: "Barro labial mate diseño pastel", categoria: "cosmeticos", precio: 12.00, imagen: "img/b02.jpg", descripcion: "Textura cremosa y ligera, acabado mate aterciopelado que se difumina fácil. Larga duración.", stock: true },
+  { id: "b18", nombre: "Labial cremoso Osito con corona", categoria: "cosmeticos", precio: 12.00, imagen: "img/b18.jpg", descripcion: "Labial líquido de terciopelo con acabado jugoso, alta cobertura y fácil de difuminar.", stock: true },
+  { id: "b16", nombre: "Set de brillos labiales Osito Feliz – 6 piezas", categoria: "cosmeticos", precio: 30.00, imagen: "img/b16.jpg", descripcion: "Brillos y barros labiales de acabado aterciopelado en tonos suaves.", stock: true },
   // ---- Rostro y fragancia ----
-  { id: "b13", nombre: "Polvo suelto NICEKEY", categoria: "cosmeticos", precio: null, imagen: "img/b13.jpg", descripcion: "Acabado mate, textura ligera con efecto soft-focus y sutil brillo. Sirve para fijar o iluminar. Envase de gran capacidad.", stock: true },
-  { id: "b03", nombre: "Polvo iluminador en spray con borla", categoria: "cosmeticos", precio: null, imagen: "img/b03.jpg", descripcion: "Polvo brillante para rostro, ojos, mejillas, clavícula y hombros. Se aplica con borla de aire.", stock: true },
-  { id: "b17", nombre: "Aceite de perfume de rosa – 5 ml", categoria: "cosmeticos", precio: null, imagen: "img/b17.jpg", descripcion: "Fragancia de rosa con base de incienso, estilo árabe. Sin alcohol y de larga duración.", stock: true },
+  { id: "b13", nombre: "Polvo suelto NICEKEY", categoria: "cosmeticos", precio: 30.00, imagen: "img/b13.jpg", descripcion: "Acabado mate, textura ligera con efecto soft-focus y sutil brillo. Sirve para fijar o iluminar. Envase de gran capacidad.", stock: true },
+  { id: "b03", nombre: "Polvo iluminador en spray con borla", categoria: "cosmeticos", precio: 15.00, imagen: "img/b03.jpg", descripcion: "Polvo brillante para rostro, ojos, mejillas, clavícula y hombros. Se aplica con borla de aire.", stock: true },
+  { id: "b17", nombre: "Aceite de perfume de rosa – 5 ml", categoria: "cosmeticos", precio: 20.00, imagen: "img/b17.jpg", descripcion: "Fragancia de rosa con base de incienso, estilo árabe. Sin alcohol y de larga duración.", stock: true },
   // ---- Accesorios ----
-  { id: "b11", nombre: "Brocha iluminadora con pedrería", categoria: "accesorios", precio: null, imagen: "img/b11.jpg", descripcion: "Brocha para polvo, contorno e iluminador, con mango decorado con pedrería brillante.", stock: true },
-  { id: "b12", nombre: "Brocha de maquillaje de lujo", categoria: "accesorios", precio: null, imagen: "img/b12.jpg", descripcion: "Cerdas de nailon suaves para base, polvo suelto e iluminador. Mango brillante con pedrería.", stock: true },
-  { id: "b06", nombre: "Set espejo y peine de tocador – pavo real", categoria: "accesorios", precio: null, imagen: "img/b06.jpg", descripcion: "Espejo de metal portátil con relieve de pavo real y cuentas incrustadas, con peine a juego. Color plateado.", stock: true },
-  { id: "b35", nombre: "Mini espejo de mano plateado", categoria: "accesorios", precio: null, imagen: "img/b35.jpg", descripcion: "Espejo compacto con diseño en relieve. Cabe en tu cartera para retoques en cualquier momento.", stock: true },
-  { id: "b36", nombre: "Espejos de mano vintage – pack x16", categoria: "accesorios", precio: null, imagen: "img/b36.jpg", descripcion: "16 espejos ovalados con relieve floral plateado. Ideales como recuerdo de boda o regalo.", stock: true },
-  { id: "b27", nombre: "Neceser de felpa estampado leopardo", categoria: "accesorios", precio: null, imagen: "img/b27.jpg", descripcion: "Bolsa de cosméticos suave, portátil y de gran capacidad.", stock: true },
-  { id: "b14", nombre: "Pinzas de garra para cabello – pack x4", categoria: "accesorios", precio: null, imagen: "img/b14.jpg", descripcion: "4 pinzas tipo tiburón, elegantes y firmes para sujetar el cabello.", stock: true }
+  { id: "b11", nombre: "Brocha iluminadora con pedrería", categoria: "accesorios", precio: 20.00, imagen: "img/b11.jpg", descripcion: "Brocha para polvo, contorno e iluminador, con mango decorado con pedrería brillante.", stock: true },
+  { id: "b12", nombre: "Brocha de maquillaje de lujo", categoria: "accesorios", precio: 20.00, imagen: "img/b12.jpg", descripcion: "Cerdas de nailon suaves para base, polvo suelto e iluminador. Mango brillante con pedrería.", stock: true },
+  { id: "b06", nombre: "Set espejo y peine de tocador – pavo real", categoria: "accesorios", precio: 25.00, imagen: "img/b06.jpg", descripcion: "Espejo de metal portátil con relieve de pavo real y cuentas incrustadas, con peine a juego. Color plateado.", stock: true },
+  { id: "b35", nombre: "Mini espejo de mano plateado", categoria: "accesorios", precio: 15.00, imagen: "img/b35.jpg", descripcion: "Espejo compacto con diseño en relieve. Cabe en tu cartera para retoques en cualquier momento.", stock: true },
+  { id: "b36", nombre: "Espejos de mano vintage – pack x16", categoria: "accesorios", precio: 80.00, imagen: "img/b36.jpg", descripcion: "16 espejos ovalados con relieve floral plateado. Ideales como recuerdo de boda o regalo.", stock: true },
+  { id: "b27", nombre: "Neceser de felpa estampado leopardo", categoria: "accesorios", precio: 15.00, imagen: "img/b27.jpg", descripcion: "Bolsa de cosméticos suave, portátil y de gran capacidad.", stock: true },
+  { id: "b14", nombre: "Pinzas de garra para cabello – pack x4", categoria: "accesorios", precio: 20.00, imagen: "img/b14.jpg", descripcion: "4 pinzas tipo tiburón, elegantes y firmes para sujetar el cabello.", stock: true }
 ];
 </script>
 <script>
@@ -363,10 +364,11 @@ document.querySelectorAll("[data-t]").forEach(el=>el.textContent=TIENDA[el.datas
 $("#top-bar").textContent=TIENDA.envio;
 $("#trust-envio").textContent=`Delivery en ${TIENDA.ciudad}`;
 $("#faq-envio").textContent=TIENDA.envio+".";
-$("#faq-pago").textContent=`Aceptamos ${TIENDA.pagos.join(", ")}. Te enviamos los datos de pago al confirmar tu pedido por WhatsApp.`;
+$("#faq-pago").textContent=`Aceptamos ${TIENDA.pagos.join(", ")}. Te enviamos los datos de pago al confirmar tu pedido por WhatsApp, y despachamos tu pedido apenas recibimos el pago.`;
 $("#pay").innerHTML=TIENDA.pagos.map(p=>`<span>${esc(p)}</span>`).join("");
 $("#pago-sel").innerHTML=TIENDA.pagos.map(p=>`<option>${esc(p)}</option>`).join("");
 $("#year").textContent=new Date().getFullYear();
+$("#faq-talla").hidden=!PRODUCTOS.some(p=>p.categoria==="ropa");   // la pregunta de tallas aparece cuando haya ropa
 const redes=[TIENDA.instagram&&`<a href="${esc(TIENDA.instagram)}" target="_blank" rel="noopener">Instagram</a>`,TIENDA.tiktok&&`<a href="${esc(TIENDA.tiktok)}" target="_blank" rel="noopener">TikTok</a>`].filter(Boolean);
 if(redes.length)$("#redes").innerHTML=" · "+redes.join(" · ");
 document.querySelectorAll(".wa-link").forEach(a=>{a.href=waUrl(`Hola ${TIENDA.nombre}, tengo una consulta.`);a.target="_blank";a.rel="noopener"});
@@ -374,13 +376,13 @@ document.querySelectorAll(".wa-link").forEach(a=>{a.href=waUrl(`Hola ${TIENDA.no
 // catálogo
 let cat="todos",q="";
 function render(){
-  const list=PRODUCTOS.filter(p=>(cat==="todos"||p.categoria===cat)&&p.nombre.toLowerCase().includes(q));
+  const list=PRODUCTOS.filter(p=>(cat==="todos"||p.categoria===cat)&&(p.nombre.toLowerCase().includes(q)||p.id.toLowerCase()===q));
   $("#grid").innerHTML=list.map(p=>`
     <article class="card">
       <button class="card-img" data-view="${p.id}" aria-label="Ver ${esc(p.nombre)}">${pic(p)}
         ${p.stock===false?'<span class="tag out">Agotado</span>':p.etiqueta?`<span class="tag">${esc(p.etiqueta)}</span>`:""}</button>
       <div class="card-body">
-        <span class="card-cat">${CATS[p.categoria]||""}</span>
+        <div class="card-meta"><span class="card-cat">${CATS[p.categoria]||""}</span><span class="code" title="Código del producto">${esc(p.id)}</span></div>
         <h3>${esc(p.nombre)}</h3>
         <div class="price">${priceHtml(p)}</div>
         <button class="btn btn-dark add" data-${p.opciones?"view":"add"}="${p.id}" ${p.stock===false?"disabled":""}>${p.stock===false?"Agotado":p.opciones?"Elegir "+(p.opcionNombre||"talla").toLowerCase():"Agregar"}</button>
@@ -407,7 +409,7 @@ function drawCart(){
   let sub=0,tbc=false;
   $("#lines").innerHTML=cart.length?cart.map((l,i)=>{const p=PRODUCTOS.find(x=>x.id===l.id);if(hasPrice(p))sub+=p.precio*l.n;else tbc=true;
     return `<div class="line"><div class="thumb">${pic(p)}</div>
-      <div><h4>${esc(p.nombre)}</h4><small>${l.talla?esc(p.opcionNombre||"Talla")+" "+esc(l.talla)+" · ":""}${hasPrice(p)?money(p.precio):"Precio por confirmar"}</small>
+      <div><h4>${esc(p.nombre)}</h4><small>Cód. ${esc(p.id)} · ${l.talla?esc(p.opcionNombre||"Talla")+" "+esc(l.talla)+" · ":""}${hasPrice(p)?money(p.precio):"Precio por confirmar"}</small>
       <div class="qty"><button data-q="${i}" data-d="-1" aria-label="Quitar uno">−</button><span>${l.n}</span><button data-q="${i}" data-d="1" aria-label="Agregar uno">+</button></div></div>
       <button class="rm" data-rm="${i}">Quitar</button></div>`}).join(""):'<p class="empty">Tu carrito está vacío.</p>';
   $("#subtotal").textContent=tbc?(sub?money(sub)+" + por confirmar":"Por confirmar"):money(sub);
@@ -423,7 +425,7 @@ $("#order").onsubmit=e=>{
   e.preventDefault();if(!cart.length)return;
   const f=new FormData(e.target);let sub=0,tbc=false;
   const items=cart.map(l=>{const p=PRODUCTOS.find(x=>x.id===l.id);const ok=hasPrice(p);if(ok)sub+=p.precio*l.n;else tbc=true;
-    return `• ${l.n} x ${p.nombre}${l.talla?" ("+(p.opcionNombre||"talla").toLowerCase()+" "+l.talla+")":""} — ${ok?money(p.precio*l.n):"precio por confirmar"}`});
+    return `• ${l.n} x [${p.id}] ${p.nombre}${l.talla?" ("+(p.opcionNombre||"talla").toLowerCase()+" "+l.talla+")":""} — ${ok?money(p.precio*l.n):"precio por confirmar"}`});
   const total=tbc?(sub?`${money(sub)} + productos por confirmar`:"por confirmar"):money(sub);
   const msg=`Hola ${TIENDA.nombre}, quiero hacer este pedido:\n\n${items.join("\n")}\n\nSubtotal: ${total}\n\nNombre: ${f.get("nombre")}\nDistrito/ciudad: ${f.get("distrito")}\nPago: ${f.get("pago")}${f.get("nota")?"\nComentario: "+f.get("nota"):""}`;
   window.open(waUrl(msg),"_blank","noopener");
@@ -439,7 +441,7 @@ document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeAll);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll();});
 function view(id){
   const p=PRODUCTOS.find(x=>x.id===id);current=p;size=null;
-  $("#m-img").innerHTML=pic(p);$("#m-cat").textContent=CATS[p.categoria]||"";
+  $("#m-img").innerHTML=pic(p);$("#m-cat").textContent=(CATS[p.categoria]||"")+" · Código "+p.id;
   $("#m-title").textContent=p.nombre;$("#m-desc").textContent=p.descripcion||"";
   $("#m-price").innerHTML=priceHtml(p);
   $("#m-sizes").innerHTML=p.opciones?`<span class="card-cat">${esc(p.opcionNombre||"Talla")}</span><div class="sizes">${p.opciones.map(t=>`<button aria-pressed="false" data-size="${esc(t)}">${esc(t)}</button>`).join("")}</div>`:"";
