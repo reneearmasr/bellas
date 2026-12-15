@@ -501,6 +501,35 @@ $("#grid").onclick=e=>{const b=e.target.closest("button");if(!b)return;
 let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),1800);}
 
 render();drawCart();
+
+// ============================================================
+//  PRECIOS DESDE GOOGLE SHEETS ("Bellas - Precios de la tienda")
+//  Si cambias un precio, "Por unidad" o "Disponible" en esa hoja,
+//  la página lo toma sola. Si la hoja no responde, se usan los precios de arriba.
+// ============================================================
+const HOJA_PRECIOS="https://docs.google.com/spreadsheets/d/1HWc2M0en2R202dq1jQFl2aRl39rruUI2Nj-ORbQJxgU/gviz/tq?tqx=out:csv";
+function csvFilas(t){const f=[];let r=[],c="",q=false;
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++;}else q=false;}else c+=ch;}
+    else if(ch=='"')q=true;else if(ch==","){r.push(c);c="";}
+    else if(ch=="\n"||ch=="\r"){if(ch=="\r"&&t[i+1]=="\n")i++;r.push(c);f.push(r);r=[];c="";}else c+=ch;}
+  if(c!==""||r.length){r.push(c);f.push(r);}return f;}
+const siNo=v=>/^s[ií]/i.test(String(v||"").trim());
+fetch(HOJA_PRECIOS,{cache:"no-store"}).then(r=>r.ok?r.text():Promise.reject(r.status)).then(t=>{
+  const filas=csvFilas(t);if(filas.length<2)return;
+  const cab=filas[0].map(x=>x.trim().toLowerCase());
+  const col=n=>cab.findIndex(x=>x.startsWith(n));
+  const iC=col("c"),iN=col("producto"),iP=col("precio"),iU=col("por unidad"),iD=col("disponible");
+  let n=0;
+  filas.slice(1).forEach(f=>{const p=PRODUCTOS.find(x=>x.id===String(f[iC]||"").trim());if(!p)return;
+    const txt=String(f[iP]||"").replace(/[^0-9,.\-]/g,"").replace(",",".");const v=parseFloat(txt);
+    if(txt!==""&&!isNaN(v))p.precio=v;
+    if(iN>=0&&String(f[iN]||"").trim())p.nombre=String(f[iN]).trim();
+    if(iU>=0){if(siNo(f[iU]))p.unidad="c/u";else delete p.unidad;}
+    if(iD>=0&&String(f[iD]||"").trim())p.stock=siNo(f[iD]);
+    n++;});
+  if(n){render();drawCart();}
+}).catch(()=>{});
 </script>
 </body>
 </html>
