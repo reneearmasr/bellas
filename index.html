@@ -330,7 +330,7 @@ const PRODUCTOS = [
   { id: "b10", nombre: "Set Familia de Ositos – 7 piezas", categoria: "sets", precio: 75.00, imagen: "img/b10.jpg", descripcion: "Incluye polvo, rubor de tres colores, paleta de sombras, collar de osito y 3 labiales. Perfecto para regalar.", stock: true },
   { id: "b21", nombre: "Set navideño K'APEINE rostro completo", categoria: "sets", precio: 75.00, etiqueta: "Navidad", imagen: "img/b21_t.jpg", imagenes: ["img/b21_t.jpg", "img/b21_1.jpg", "img/b21_2.jpg"], videos: ["videos/b21_v1.mp4", "videos/b21_v2.mp4"], descripcion: "Paleta de 8 sombras, paleta facial todo en uno, polvo compacto y kit de 13 brochas.", stock: true },
   { id: "b22", nombre: "Set Ángel de Navidad K'APEINE", categoria: "sets", precio: 55.00, etiqueta: "Navidad", imagen: "img/b22_t.jpg", imagenes: ["img/b22_t.jpg", "img/b22_1.jpg", "img/b22_2.jpg"], videos: ["videos/b22_v1.mp4"], descripcion: "Paleta de 9 sombras, rubor, barro labial, borla para dedo y brocha de doble punta, en caja de regalo.", stock: true },
-  { id: "b33", nombre: "Set de maquillaje Ángel – caja de regalo", categoria: "sets", precio: 84.00, imagen: "img/b33_t.jpg", imagenes: ["img/b33_t.jpg", "img/b33.jpg", "img/b33_2.jpg", "img/b33_3.jpg"], descripcion: "Paleta de sombras, rubor, paleta de corrector y brocha de maquillaje.", stock: true },
+  { id: "b33", nombre: "Set de maquillaje Ángel – caja de regalo", categoria: "sets", precio: 84.00, imagen: "img/b33_t.jpg", imagenes: ["img/b33_t.jpg", "img/b33.jpg", "img/b33_2.jpg", "img/b33_3.jpg"], descripcion: "Paleta de sombras, rubor, paleta de corrector y brocha de maquillaje.", stock: false, vendido: true },
   { id: "b23", nombre: "Set Oso de Peluche navideño – 9 piezas", categoria: "sets", precio: 65.00, etiqueta: "Navidad", imagen: "img/b23_t.jpg", imagenes: ["img/b23_t.jpg", "img/b23_1.jpg", "img/b23_2.jpg"], videos: ["videos/b23_v1.mp4"], descripcion: "Kit todo en uno con paletas de sombras, maquillaje de labios, maquillaje facial y herramientas de belleza.", stock: true },
   { id: "b24", nombre: "Set Osito adorable – 7 piezas", categoria: "sets", precio: 65.00, etiqueta: "Navidad", imagen: "img/b24_t.jpg", imagenes: ["img/b24_t.jpg", "img/b24_1.jpg"], videos: ["videos/b24_v1.mp4"], descripcion: "Paleta de sombras, rubor, barro labial, delineador de ojos, lápiz de cejas, labial y brocha de doble punta.", stock: true },
   { id: "b38", nombre: "Set navideño Lindo Osito", categoria: "sets", precio: 65.00, etiqueta: "Navidad", imagen: "img/b38_t.jpg", imagenes: ["img/b38_t.jpg", "img/b38.jpg", "img/b38_2.jpg", "img/b38_3.jpg"], descripcion: "Paleta de sombras y rubor, brocha de doble punta y borla de maquillaje, en caja rosa festiva.", stock: true },
@@ -537,7 +537,7 @@ fetch(HOJA_PRECIOS,{cache:"no-store"}).then(r=>r.ok?r.text():Promise.reject(r.st
     if(txt!==""&&!isNaN(v))p.precio=v;
     if(iN>=0&&String(f[iN]||"").trim())p.nombre=String(f[iN]).trim();
     if(iU>=0){if(siNo(f[iU]))p.unidad="c/u";else delete p.unidad;}
-    if(iD>=0&&String(f[iD]||"").trim())p.stock=siNo(f[iD]);
+    if(iD>=0&&String(f[iD]||"").trim())p.stock=siNo(f[iD])&&!p.vendido;
     n++;});
   if(n){render();drawCart();}
 }).catch(()=>{});
