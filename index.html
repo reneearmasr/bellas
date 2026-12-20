@@ -7,8 +7,8 @@
 <title>Tienda — Cosméticos, ropa y accesorios</title>
 <meta name="description" content="Cosméticos, ropa y accesorios con delivery. Pide fácil por WhatsApp y paga con Yape, Plin o transferencia.">
 <meta property="og:locale" content="es_PE">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%233b1f2b'/%3E%3Cpath d='M20 9l2.6 7.4L30 19l-7.4 2.6L20 29l-2.6-7.4L10 19l7.4-2.6z' fill='%23f2b8a2'/%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23E0336F'/%3E%3Cpath d='M20 6c1 8 4 11 12 14-8 3-11 6-12 14-1-8-4-11-12-14 8-3 11-6 12-14z' fill='%23F5B83D'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=Poppins:wght@600&family=Montserrat:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#2a1720;--plum:#3b1f2b;--rose:#c7607a;--peach:#f2b8a2;--cream:#fbf6f1;--sand:#f3e9e0;--line:#e6d8cc;--muted:#7a6670;--ok:#2f7d5b}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -26,9 +26,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .top-bar{background:var(--plum);color:#f6dfd6;font-size:.8rem;text-align:center;padding:7px 12px}
 header{position:sticky;top:0;z-index:40;background:#fbf6f1ee;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .head{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px}
-.brand{display:flex;align-items:center;gap:10px;font:600 1.5rem Fraunces,serif}
-.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--plum);display:grid;place-items:center}
-.brand-mark svg{width:18px;height:18px}
+/* logo Bellas: "bellas" Poppins + destello dorado + BELLEZA · MODA. Sobre fondo fucsia: agrega la clase on-fucsia (palabra en blanco) */
+.brand{display:inline-flex;flex-direction:column;align-items:center;gap:5px;line-height:1;text-decoration:none}
+.brand-word{position:relative;display:inline-block;font:600 clamp(2.15rem,8.6vw,2.35rem)/1 Poppins,sans-serif;letter-spacing:-.01em;color:#E0336F}
+.brand-spark{position:absolute;right:-.42em;top:-.08em;width:.5em;height:.5em;color:#F5B83D}
+.brand-sub{font:600 clamp(.46rem,1.5vw,.56rem)/1 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.34em;margin-right:-.34em;color:#2B1320;white-space:nowrap}
+.brand.on-fucsia .brand-word{color:#fff}.brand.on-fucsia .brand-sub{color:#fff}
 nav.main{display:flex;gap:26px;font-weight:600;font-size:.92rem}nav.main a:hover{color:var(--rose)}
 .cart-btn{position:relative;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;display:flex;align-items:center;gap:8px;font-weight:700}
 .cart-btn svg{width:20px;height:20px}
@@ -175,7 +178,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 96px;font-size:.9rem;colo
 <div class="top-bar" id="top-bar"></div>
 <header>
   <div class="shell head">
-    <a href="#inicio" class="brand"><span class="brand-mark"><svg style="color:#f2b8a2"><use href="#i-spark"/></svg></span><span data-t="nombre"></span></a>
+    <a href="#inicio" class="brand" aria-label="Bellas — Belleza y moda, ir al inicio"><span class="brand-word" aria-hidden="true">bellas<svg class="brand-spark" viewBox="0 0 24 24"><path d="M12 0c.8 7.5 3.7 10.4 12 12-8.3 1.6-11.2 4.5-12 12-.8-7.500-3.700-10.400-12-12C8.300 10.400 11.200 7.500 12 0z" fill="currentColor"/></svg></span><span class="brand-sub" aria-hidden="true">Belleza · Moda</span></a>
     <nav class="main" aria-label="Principal">
       <a href="#catalogo">Catálogo</a><a href="#como-comprar">Cómo comprar</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
     </nav>
