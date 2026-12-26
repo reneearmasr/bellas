@@ -161,6 +161,19 @@ footer{border-top:1px solid var(--line);padding:36px 0 96px;font-size:.9rem;colo
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 25px #0003}
 .wa-float svg{width:28px;height:28px}
+.resumen{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.88rem;display:grid;gap:5px}
+.resumen[hidden]{display:none}
+.resumen div{display:flex;justify-content:space-between;gap:12px}.resumen .t{font-weight:700}
+.resumen .ce{border-top:1px dashed var(--line);padding-top:6px;color:var(--ok);font-weight:700}
+.resumen p{margin:0;color:var(--muted);font-size:.8rem}
+.promo{position:fixed;left:18px;bottom:18px;z-index:55;width:min(330px,calc(100% - 104px));background:#fff;color:var(--ink);border:1px solid var(--line);border-left:5px solid #f2b632;border-radius:18px;padding:16px 18px;box-shadow:0 18px 45px #3b1f2b2e;opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .45s,transform .45s,visibility .45s}
+.promo.on{opacity:1;visibility:visible;transform:none}
+.promo strong{display:block;font:600 1.22rem/1.2 Fraunces,serif;color:var(--plum);padding-right:26px}
+.promo p{margin:6px 0 12px;font-size:.86rem;line-height:1.4;color:var(--muted)}
+.promo .btn{padding:10px 18px;font-size:.9rem}
+.promo-x{position:absolute;top:4px;right:4px;width:40px;height:40px;border:0;background:none;color:var(--muted);font-size:1.4rem;line-height:1;cursor:pointer}
+@media(min-width:861px){.promo{left:auto;right:18px;bottom:88px}}
+@media(max-width:520px){.promo{left:12px;bottom:14px;padding:12px 14px;width:calc(100% - 98px)}.promo strong{font-size:1.04rem}.promo p{font-size:.78rem;margin:4px 0 9px}.promo .btn{padding:8px 14px;font-size:.84rem}}
 @media(max-width:860px){nav.main{display:none}.hero-grid{grid-template-columns:1fr}.hero-art{max-width:420px}.trust{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.modal{grid-template-columns:1fr}}
 @media(max-width:520px){.shell{width:calc(100% - 28px)}.hero{padding:44px 0}.steps{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.card-body{padding:12px}.card h3{font-size:.9rem}.cart-btn .lbl{display:none}.search{max-width:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -273,6 +286,13 @@ footer{border-top:1px solid var(--line);padding:36px 0 96px;font-size:.9rem;colo
 
 <a href="#" class="wa-float wa-link" aria-label="Escríbenos por WhatsApp"><svg><use href="#i-wa"/></svg></a>
 
+<aside class="promo" id="promo" aria-label="Pago contra entrega">
+  <button type="button" class="promo-x" id="promo-x" aria-label="Cerrar aviso">×</button>
+  <strong id="promo-t"></strong>
+  <p id="promo-d"></p>
+  <button type="button" class="btn btn-dark" id="promo-b">Separar mi pedido</button>
+</aside>
+
 <div class="overlay" id="overlay"></div>
 
 <aside class="drawer" id="drawer" aria-label="Carrito" aria-hidden="true">
@@ -282,11 +302,13 @@ footer{border-top:1px solid var(--line);padding:36px 0 96px;font-size:.9rem;colo
     <div class="total"><span>Subtotal</span><span id="subtotal">S/ 0.00</span></div>
     <form class="form" id="order">
       <label>Nombre<input name="nombre" required autocomplete="name"></label>
-      <label>Distrito o ciudad<input name="distrito" required></label>
+      <label>Distrito<select name="distrito" id="dist-sel" required></select></label>
+      <label><span id="lugar-t">Dirección o referencia (opcional)</span><input name="lugar" id="lugar"></label>
       <label>Forma de pago<select name="pago" id="pago-sel"></select></label>
       <label>Comentario (opcional)<textarea name="nota" rows="2"></textarea></label>
+      <div class="resumen" id="resumen" aria-live="polite" hidden></div>
       <button class="btn btn-wa" type="submit"><svg><use href="#i-wa"/></svg>Enviar pedido por WhatsApp</button>
-      <p class="note">El costo de envío se confirma por WhatsApp según tu distrito.</p>
+      <p class="note">Confirmamos por WhatsApp la cobertura y el envío con tu dirección exacta.</p>
     </form>
   </div>
 </aside>
@@ -317,6 +339,13 @@ const TIENDA = {
   ciudad: "Lima",
   envio: "Delivery en Lima de 24 a 72 h · Envíos a provincias por agencia",
   pagos: ["Yape", "Plin", "Transferencia"],
+  // Pago contra entrega: pon activo: false para quitar el aviso, la opción del carrito y la pregunta frecuente
+  contraentrega: { activo: true,
+    // con cuánto se separa según el subtotal del pedido
+    separacion: sub => sub <= 100 ? 10 : 20,
+    texto: "S/ 10 en pedidos de hasta S/ 100 y S/ 20 en pedidos mayores de S/ 100", desde: 10 },
+  delivery: 5,   // lo que paga el cliente en los distritos con cobertura
+  distritos: ["Ate", "Barranco", "Bellavista", "Breña", "Callao", "Carabayllo", "Carmen de la Legua", "Cercado de Lima", "Chorrillos", "Comas", "El Agustino", "Independencia", "Jesús María", "La Molina", "La Perla", "La Victoria", "Lince", "Los Olivos", "Magdalena del Mar", "Miraflores", "Pueblo Libre", "Rímac", "San Borja", "San Isidro", "San Juan de Lurigancho", "San Juan de Miraflores", "San Luis", "San Martín de Porres", "San Miguel", "Santa Anita", "Santiago de Surco", "Surquillo", "Villa El Salvador", "Villa María del Triunfo"],
   instagram: "",                        // ej. "https://instagram.com/tumarca"
   tiktok: ""
 };
@@ -400,10 +429,11 @@ document.title=`${TIENDA.nombre} — Cosméticos, ropa y accesorios`;
 document.querySelectorAll("[data-t]").forEach(el=>el.textContent=TIENDA[el.dataset.t]);
 $("#top-bar").textContent=TIENDA.envio;
 $("#trust-envio").textContent=`Delivery en ${TIENDA.ciudad}`;
-$("#faq-envio").textContent=TIENDA.envio+".";
-$("#faq-pago").textContent=`Aceptamos ${TIENDA.pagos.join(", ")}. Te enviamos los datos de pago al confirmar tu pedido por WhatsApp, y despachamos tu pedido apenas recibimos el pago.`;
+$("#faq-envio").textContent=TIENDA.envio+". El delivery cuesta S/ "+TIENDA.delivery+" en los distritos de Lima y Callao con cobertura. A los demás distritos y a provincias enviamos por Shalom, y el costo del envío lo asume el comprador.";
+const CE=TIENDA.contraentrega&&TIENDA.contraentrega.activo?TIENDA.contraentrega:null;
+$("#faq-pago").textContent=`Aceptamos ${TIENDA.pagos.join(", ")}. Te enviamos los datos de pago al confirmar tu pedido por WhatsApp, y despachamos tu pedido apenas recibimos el pago.${CE?` En los distritos de Lima y Callao con cobertura, puedes separar tu pedido y pagar el resto al recibirlo. Separas con ${CE.texto}. Los envíos por agencia (Shalom) se pagan completos antes de despachar.`:""}`;
 $("#pay").innerHTML=TIENDA.pagos.map(p=>`<span>${esc(p)}</span>`).join("");
-$("#pago-sel").innerHTML=TIENDA.pagos.map(p=>`<option>${esc(p)}</option>`).join("");
+$("#pago-sel").innerHTML=TIENDA.pagos.map(p=>`<option>${esc(p)}</option>`).join("")+(CE?`<option value="contraentrega">Separo ahora y pago al recibir</option>`:"");
 $("#year").textContent=new Date().getFullYear();
 $("#faq-talla").hidden=!PRODUCTOS.some(p=>p.categoria==="ropa");   // la pregunta de tallas aparece cuando haya ropa
 const redes=[TIENDA.instagram&&`<a href="${esc(TIENDA.instagram)}" target="_blank" rel="noopener">Instagram</a>`,TIENDA.tiktok&&`<a href="${esc(TIENDA.tiktok)}" target="_blank" rel="noopener">TikTok</a>`].filter(Boolean);
@@ -441,6 +471,28 @@ function add(id,talla){
   const k=id+"|"+(talla||"");const l=cart.find(x=>x.k===k);
   l?l.n++:cart.push({k,id,talla,n:1});save();toast("Agregado al carrito");
 }
+// envío y contra entrega según el distrito elegido
+const ENV=Object.fromEntries((TIENDA.distritos||[]).map(d=>[d,TIENDA.delivery]));
+$("#dist-sel").innerHTML='<option value="">Elige tu distrito</option>'+Object.keys(ENV).sort((a,b)=>a.localeCompare(b,"es")).map(d=>`<option>${esc(d)}</option>`).join("")+"<option>Otro distrito de Lima</option><option>Provincia</option>";
+function calculo(){
+  let sub=0,tbc=false;cart.forEach(l=>{const p=PRODUCTOS.find(x=>x.id===l.id);if(hasPrice(p))sub+=p.precio*l.n;else tbc=true;});
+  const d=$("#dist-sel").value,t=ENV[d];
+  return {sub,tbc,d,t,sep:CE?CE.separacion(sub):0,puedeCE:!!(CE&&t!==undefined&&(tbc||sub+t>CE.separacion(sub)))};
+}
+function resumen(){
+  const c=calculo(),s=$("#pago-sel"),o=s.options[TIENDA.pagos.length],R=$("#resumen");
+  if(o){o.disabled=!!c.d&&cart.length>0&&!c.puedeCE;if(o.disabled&&o.selected)s.selectedIndex=0;}
+  const otro=!!c.d&&c.t===undefined;$("#lugar").required=otro;
+  $("#lugar-t").textContent=otro?(c.d==="Provincia"?"¿Qué ciudad?":"¿Qué distrito?"):"Dirección o referencia (opcional)";
+  R.hidden=!c.d||!cart.length;if(R.hidden)return;
+  if(c.t===undefined){R.innerHTML="<p>Enviamos por Shalom. El costo del envío lo asume el comprador y el pedido se paga completo antes de despachar.</p>";return;}
+  const ce=o&&o.selected;
+  R.innerHTML=`<div><span>Delivery a ${esc(c.d)}</span><span>${money(c.t)}</span></div>`+
+    (c.tbc?"":`<div class="t"><span>Total</span><span>${money(c.sub+c.t)}</span></div>`)+
+    (ce?`<div class="ce"><span>Hoy separas con</span><span>${money(c.sep)}</span></div>`+(c.tbc?"":`<div><span>Al recibir pagas</span><span>${money(c.sub-c.sep+c.t)}</span></div>`)
+      :CE?(c.puedeCE?`<p>Tu distrito tiene contra entrega: puedes separar con S/ ${c.sep} y pagar el resto al recibir. Elígelo en la forma de pago.</p>`:""):"");
+}
+$("#dist-sel").onchange=$("#pago-sel").onchange=resumen;
 function drawCart(){
   const n=cart.reduce((a,l)=>a+l.n,0);$("#cart-count").textContent=n;
   let sub=0,tbc=false;
@@ -450,7 +502,7 @@ function drawCart(){
       <div class="qty"><button data-q="${i}" data-d="-1" aria-label="Quitar uno">−</button><span>${l.n}</span><button data-q="${i}" data-d="1" aria-label="Agregar uno">+</button></div></div>
       <button class="rm" data-rm="${i}">Quitar</button></div>`}).join(""):'<p class="empty">Tu carrito está vacío.</p>';
   $("#subtotal").textContent=tbc?(sub?money(sub)+" + por confirmar":"Por confirmar"):money(sub);
-  $("#order").querySelector("button").disabled=!cart.length;
+  $("#order").querySelector("button").disabled=!cart.length;resumen();
 }
 $("#lines").onclick=e=>{
   const b=e.target.closest("button");if(!b)return;
@@ -464,7 +516,10 @@ $("#order").onsubmit=e=>{
   const items=cart.map(l=>{const p=PRODUCTOS.find(x=>x.id===l.id);const ok=hasPrice(p);if(ok)sub+=p.precio*l.n;else tbc=true;
     return `• ${l.n} x [${p.id}] ${p.nombre}${l.talla?" ("+(p.opcionNombre||"talla").toLowerCase()+" "+l.talla+")":""} — ${ok?money(p.precio*l.n):"precio por confirmar"}`});
   const total=tbc?(sub?`${money(sub)} + productos por confirmar`:"por confirmar"):money(sub);
-  const msg=`Hola ${TIENDA.nombre}, quiero hacer este pedido:\n\n${items.join("\n")}\n\nSubtotal: ${total}\n\nNombre: ${f.get("nombre")}\nDistrito/ciudad: ${f.get("distrito")}\nPago: ${f.get("pago")}${f.get("nota")?"\nComentario: "+f.get("nota"):""}`;
+  const c=calculo(),ce=c.puedeCE&&$("#pago-sel").selectedIndex===TIENDA.pagos.length;
+  const envioTxt=c.t!==undefined?`\nEnvío: ${money(c.t)}${c.tbc?"":`\nTotal con envío: ${money(c.sub+c.t)}`}`:"\nEnvío: por Shalom, a cargo del comprador";
+  const ceTxt=ce&&!c.tbc?`\nAl recibir pago: ${money(c.sub-c.sep+c.t)}`:"";
+  const msg=`Hola ${TIENDA.nombre}, quiero hacer este pedido:\n\n${items.join("\n")}\n\nSubtotal: ${total}\n\nNombre: ${f.get("nombre")}\nDistrito: ${f.get("distrito")}${f.get("lugar")?" – "+f.get("lugar"):""}${envioTxt}\nPago: ${ce?`Separo con S/ ${c.sep} y pago el resto al recibir`:f.get("pago")==="contraentrega"?"Por coordinar":f.get("pago")}${ceTxt}${f.get("nota")?"\nComentario: "+f.get("nota"):""}`;
   window.open(waUrl(msg),"_blank","noopener");
 };
 
@@ -525,6 +580,19 @@ $("#grid").onclick=e=>{const b=e.target.closest("button");if(!b)return;
 let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),1800);}
 
 render();drawCart();
+
+// aviso flotante de pago contra entrega: aparece a los 3 segundos; si lo cierran, no vuelve a salir en esa visita
+if(CE){
+  const pr=$("#promo"),cerrado=()=>{try{return sessionStorage.getItem("promo-x")}catch(e){return null}};
+  $("#promo-t").textContent=`Separa desde S/ ${CE.desde} y paga al recibir`;
+  $("#promo-d").textContent=`Contra entrega en la mayoría de distritos de Lima, con delivery a solo S/ ${TIENDA.delivery}.`;
+  const cierra=()=>{pr.classList.remove("on");try{sessionStorage.setItem("promo-x","1")}catch(e){}};
+  $("#promo-x").onclick=cierra;
+  $("#promo-b").onclick=()=>{cierra();
+    if(cart.length){$("#pago-sel").selectedIndex=TIENDA.pagos.length;resumen();openPanel($("#drawer"));}
+    else{$("#pago-sel").selectedIndex=TIENDA.pagos.length;$("#catalogo").scrollIntoView();toast("Elige tus productos y agrégalos al carrito");}};
+  if(!cerrado())setTimeout(()=>pr.classList.add("on"),3000);
+}
 
 // ============================================================
 //  PORTADA ANIMADA: cada cuadro va mostrando estos productos.
