@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="es">
 <head>
+<!-- Google Analytics (propiedad "Bellas"): solo mide en bellas.net.pe, no en pruebas. Nunca enviar nombre, teléfono ni dirección. -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag("js",new Date());
+gtag("config","G-53EGVD4117",{allow_google_signals:false,allow_ad_personalization_signals:false});
+if(/(^|\.)bellas\.net\.pe$/.test(location.hostname)){const g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id=G-53EGVD4117";document.head.appendChild(g);}
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#3b1f2b">
@@ -281,6 +288,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 96px;font-size:.9rem;colo
   <div class="shell foot">
     <div><strong style="color:var(--plum);font:600 1.3rem Fraunces,serif" data-t="nombre"></strong><br><span data-t="lema"></span></div>
     <div>Pedidos y consultas: <a href="#" class="wa-link">WhatsApp</a><span id="redes"></span><br>© <span id="year"></span> <span data-t="nombre"></span></div>
+    <div style="flex-basis:100%;font-size:.8rem;opacity:.8">Usamos cookies de Google Analytics para contar las visitas. No le enviamos tu nombre, teléfono ni dirección.</div>
   </div>
 </footer>
 
@@ -438,7 +446,7 @@ $("#year").textContent=new Date().getFullYear();
 $("#faq-talla").hidden=!PRODUCTOS.some(p=>p.categoria==="ropa");   // la pregunta de tallas aparece cuando haya ropa
 const redes=[TIENDA.instagram&&`<a href="${esc(TIENDA.instagram)}" target="_blank" rel="noopener">Instagram</a>`,TIENDA.tiktok&&`<a href="${esc(TIENDA.tiktok)}" target="_blank" rel="noopener">TikTok</a>`].filter(Boolean);
 if(redes.length)$("#redes").innerHTML=" · "+redes.join(" · ");
-document.querySelectorAll(".wa-link").forEach(a=>{a.href=waUrl(`Hola ${TIENDA.nombre}, tengo una consulta.`);a.target="_blank";a.rel="noopener"});
+document.querySelectorAll(".wa-link").forEach(a=>{a.href=waUrl(`Hola ${TIENDA.nombre}, tengo una consulta.`);a.target="_blank";a.rel="noopener";a.addEventListener("click",()=>mide("consulta_whatsapp"))});
 
 // catálogo
 let cat="todos",q="";
@@ -463,6 +471,12 @@ document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{
   cat=b.dataset.cat;document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));render();});
 $("#q").oninput=e=>{q=e.target.value.trim().toLowerCase();render();};
 
+// medición de visitas: un fallo aquí nunca debe afectar la compra
+const mide=(ev,datos)=>{try{gtag("event",ev,datos||{})}catch(e){}};
+const artGA=(p,n)=>({item_id:p.id,item_name:p.nombre,item_category:p.categoria,...(hasPrice(p)?{price:p.precio}:{}),quantity:n||1});
+const valGA=l=>({currency:"PEN",value:l.reduce((a,x)=>a+(x.price||0)*x.quantity,0),items:l});
+const cartGA=()=>cart.map(l=>artGA(PRODUCTOS.find(x=>x.id===l.id),l.n));
+
 // carrito
 const store={get(){try{return JSON.parse(localStorage.getItem("carrito")||"[]")}catch(e){return []}},set(v){try{localStorage.setItem("carrito",JSON.stringify(v))}catch(e){}}};
 let cart=store.get().filter(l=>PRODUCTOS.some(p=>p.id===l.id));
@@ -470,6 +484,7 @@ const save=()=>{store.set(cart);drawCart();};
 function add(id,talla){
   const k=id+"|"+(talla||"");const l=cart.find(x=>x.k===k);
   l?l.n++:cart.push({k,id,talla,n:1});save();toast("Agregado al carrito");
+  mide("add_to_cart",valGA([artGA(PRODUCTOS.find(p=>p.id===id))]));
 }
 // envío y contra entrega según el distrito elegido
 const ENV=Object.fromEntries((TIENDA.distritos||[]).map(d=>[d,TIENDA.delivery]));
@@ -521,11 +536,12 @@ $("#order").onsubmit=e=>{
   const ceTxt=ce&&!c.tbc?`\nAl recibir pago: ${money(c.sub-c.sep+c.t)}`:"";
   const msg=`Hola ${TIENDA.nombre}, quiero hacer este pedido:\n\n${items.join("\n")}\n\nSubtotal: ${total}\n\nNombre: ${f.get("nombre")}\nDistrito: ${f.get("distrito")}${f.get("lugar")?" – "+f.get("lugar"):""}${envioTxt}\nPago: ${ce?`Separo con S/ ${c.sep} y pago el resto al recibir`:f.get("pago")==="contraentrega"?"Por coordinar":f.get("pago")}${ceTxt}${f.get("nota")?"\nComentario: "+f.get("nota"):""}`;
   window.open(waUrl(msg),"_blank","noopener");
+  mide("generate_lead",{...valGA(cartGA()),forma_pago:ce?"contra entrega":"pago completo",envio:c.t!==undefined?"delivery Lima":"Shalom"});
 };
 
 // paneles
 let current=null,size=null,lastFocus=null;
-function openPanel(el){lastFocus=document.activeElement;el.classList.add("on");el.setAttribute("aria-hidden","false");$("#overlay").classList.add("on");el.querySelector("[data-close]").focus();}
+function openPanel(el){if(el.id==="drawer"&&cart.length)mide("view_cart",valGA(cartGA()));lastFocus=document.activeElement;el.classList.add("on");el.setAttribute("aria-hidden","false");$("#overlay").classList.add("on");el.querySelector("[data-close]").focus();}
 function closeAll(){document.querySelectorAll("#m-img video").forEach(v=>v.pause());document.querySelectorAll(".drawer,.modal").forEach(el=>{el.classList.remove("on");el.setAttribute("aria-hidden","true")});$("#overlay").classList.remove("on");lastFocus&&lastFocus.focus();}
 $("#open-cart").onclick=()=>openPanel($("#drawer"));
 $("#overlay").onclick=closeAll;
@@ -570,7 +586,7 @@ function view(id){
   $("#m-price").innerHTML=priceHtml(p);
   $("#m-sizes").innerHTML=p.opciones?`<span class="card-cat">${esc(p.opcionNombre||"Talla")}</span><div class="sizes">${p.opciones.map(t=>`<button aria-pressed="false" data-size="${esc(t)}">${esc(t)}</button>`).join("")}</div>`:"";
   const btn=$("#m-add");btn.disabled=p.stock===false;btn.textContent=p.stock===false?"Agotado":"Agregar al carrito";
-  openPanel($("#modal"));
+  openPanel($("#modal"));mide("view_item",valGA([artGA(p)]));
 }
 $("#m-sizes").onclick=e=>{const b=e.target.closest("[data-size]");if(!b)return;size=b.dataset.size;
   $("#m-sizes").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));};
@@ -588,7 +604,7 @@ if(CE){
   $("#promo-d").textContent=`Contra entrega en la mayoría de distritos de Lima, con delivery a solo S/ ${TIENDA.delivery}.`;
   const cierra=()=>{pr.classList.remove("on");try{sessionStorage.setItem("promo-x","1")}catch(e){}};
   $("#promo-x").onclick=cierra;
-  $("#promo-b").onclick=()=>{cierra();
+  $("#promo-b").onclick=()=>{cierra();mide("clic_contra_entrega");
     if(cart.length){$("#pago-sel").selectedIndex=TIENDA.pagos.length;resumen();openPanel($("#drawer"));}
     else{$("#pago-sel").selectedIndex=TIENDA.pagos.length;$("#catalogo").scrollIntoView();toast("Elige tus productos y agrégalos al carrito");}};
   if(!cerrado())setTimeout(()=>pr.classList.add("on"),3000);
